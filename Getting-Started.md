@@ -9,13 +9,13 @@ All available versions can be viewed on [CurseForge](https://www.curseforge.com/
 ## Choosing a distribution
 FCAP is available as multiple distributions depending on the mod loader / type of project you want to use it on. You will not need to depend on FCAP on the mod loader the config system is ported from. The table below shows what config system (either NeoForge's or Forge's) is available in which distribution.
 
-| Project Type | Distribution Name | NeoForge Api | Forge Api |
-|-|-|-|-|
-| Common |`forgeconfigapiport-common-neoforgeapi` | ✅ | ❌ |
-| Common |`forgeconfigapiport-common-forgeapi` | ❌ | ✅ |
-| Fabric |`forgeconfigapiport-fabric` | ✅ | ✅ |
-| NeoForge |`forgeconfigapiport-neoforge` | ❌ | ✅ |
-| Forge |`forgeconfigapiport-forge` | ✅ | ❌ |
+| Project Type | Distribution Name | NeoForge Api | Forge Api | Namespace |
+|-|-|-|-|-|
+| Common |`forgeconfigapiport-common-neoforgeapi` | ✅ | ❌ | Named |
+| Common |`forgeconfigapiport-common-forgeapi` | ❌ | ✅ | Named |
+| Fabric |`forgeconfigapiport-fabric` | ✅ | ✅ | Intermediary |
+| NeoForge |`forgeconfigapiport-neoforge` | ❌ | ✅ | Named |
+| Forge |`forgeconfigapiport-forge` | ✅ | ❌ | Srg |
 
 So i.e. if you want to use the NeoForge Api for your project, you will need to:
 - depend on `forgeconfigapiport-common-neoforgeapi` for your `Common` module (if available)
@@ -30,6 +30,16 @@ repositories {
         name = "Fuzs Mod Resources"
         url = "https://raw.githubusercontent.com/Fuzss/modresources/main/maven/"
     }
+}
+```
+
+## Configuring `dependencies` for VanillaGradle
+```groovy
+dependencies {
+    // NeoForge's config system
+    api "fuzs.forgeconfigapiport:forgeconfigapiport-common-neoforgeapi:<modVersion>"
+    // Forge's config system
+    api "fuzs.forgeconfigapiport:forgeconfigapiport-common-forgeapi:<modVersion>"
 }
 ```
 
