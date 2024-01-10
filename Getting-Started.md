@@ -1,3 +1,4 @@
+# Set up your Gradle build script
 The recommended way of adding FCAP to your project is via Gradle in your `build.gradle` file.
 
 ## Selecting a version
