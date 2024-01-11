@@ -4,25 +4,25 @@ NeoForge's & Forge's mod loading process is split into multiple stages, all conf
 
 Fabric has no loading stages though, nothing is deferred. Therefore all registered client & common configs load immediately.
 
-# Api implementation on Fabric
+## Api implementation on Fabric
 - NeoForge Api Registry: `fuzs.forgeconfigapiport.fabric.api.neoforge.v4.NeoForgeConfigRegistry`
 - Forge Api Registry: `fuzs.forgeconfigapiport.fabric.api.forge.v4.ForgeConfigRegistry`
 - Registration Point: `net.fabricmc.api.ModInitializer::onInitialize`, `net.fabricmc.api.ClientModInitializer::onInitializeClient`, `net.fabricmc.api.DedicatedServerModInitializer::onInitializeServer`
 - Client & Common Configs Load Immediately: ✅
 
-# Api implementation on NeoForge
+## Api implementation on NeoForge
 - NeoForge Api Registry: N/A
 - Forge Api Registry: `fuzs.forgeconfigapiport.neoforge.api.forge.v4.ForgeConfigRegistry`
 - Registration Point: `net.neoforged.fml.event.lifecycle.FMLConstructModEvent`, Mod Main Class Constructor (Class with `@Mod`)
 - Client & Common Configs Load Immediately: ❌
 
-# Api implementation on Forge
+## Api implementation on Forge
 - NeoForge Api Registry: `fuzs.forgeconfigapiport.forge.api.neoforge.v4.NeoForgeConfigRegistry`
 - Forge Api Registry: N/A
 - Registration Point: `net.minecraftforge.fml.event.lifecycle.FMLConstructModEvent`, Mod Main Class Constructor (Class with `@Mod`)
 - Client & Common Configs Load Immediately: ❌
 
-# Available registration methods
+## Available registration methods
 Opposed to native config registration on NeoForge / Forge an additional valid mod id must be specified.
 ```java
 void register(String modId, ModConfig.Type type, IConfigSpec<?> spec)
