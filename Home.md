@@ -13,7 +13,7 @@ Just as with Forge itself, in-game configuration is not available in FCAP by def
 ![2021-11-03_21](https://github.com/Fuzss/forgeconfigapiport/assets/28218241/c53aad6b-7519-4bdd-a6d4-cfc527bdd26c)
 
 ## Setting up in-game configuration for your workspace
-Adding Forge Config Screens to your development environment is not a requirement, but highly recommended.
+Adding Forge Config Screens to your development environment is not a requirement, but highly recommended. All you need are a few more lines added to your Gradle build script.
 ```groovy
 repositories {
     maven {
