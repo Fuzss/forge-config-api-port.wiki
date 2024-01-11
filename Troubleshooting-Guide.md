@@ -1,4 +1,4 @@
-# Solving `ModResolutionException` regarding Night Config
+## Solving `ModResolutionException` regarding Night Config
 Older versions of FCAP sometimes ran into issues regarding the way the utilized Night Config library was shipped with the final mod. In a development environment upon running the game this could lead to you being greeted with the following error message:
 
 ```
