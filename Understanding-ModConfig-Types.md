@@ -15,7 +15,8 @@ To help select the correct type, here is a basic overview of differences between
 - Synchronized to Logical Clients: ❌
 
 ## Server Config Type
+Note that the default config file location of server configs is changed to `.minecraft/config` by FCAP on Fabric while still allowing for manual per-world overrides via `.minecraft/saves/<world>/serverconfig`.
 - Physical Loading Environment: Client & Server
 - Loading Point: World Loading
-- Config File Location: `.minecraft/saves/<world>/serverconfig` (per world)
+- Config File Location: `.minecraft/saves/<world>/serverconfig` (per-world)
 - Synchronized to Logical Clients: ✅
