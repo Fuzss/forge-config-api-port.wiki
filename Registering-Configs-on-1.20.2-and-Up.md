@@ -11,13 +11,13 @@ NeoForge's & Forge's mod loading process is split into multiple stages, all conf
 ## Api implementation on NeoForge
 - NeoForge Api Registry: N/A
 - Forge Api Registry: `fuzs.forgeconfigapiport.neoforge.api.forge.v4.ForgeConfigRegistry`
-- Registration Point: `net.neoforged.fml.event.lifecycle.FMLConstructModEvent`
+- Registration Point: `net.neoforged.fml.event.lifecycle.FMLConstructModEvent`, Mod Main Class Constructor (Class with `@Mod`)
 - Configs Load Immediately: ❌
 
 ## Api implementation on Forge
 - NeoForge Api Registry: `fuzs.forgeconfigapiport.forge.api.neoforge.v4.NeoForgeConfigRegistry`
 - Forge Api Registry: N/A
-- Registration Point: `net.minecraftforge.fml.event.lifecycle.FMLConstructModEvent`
+- Registration Point: `net.minecraftforge.fml.event.lifecycle.FMLConstructModEvent`, Mod Main Class Constructor (Class with `@Mod`)
 - Configs Load Immediately: ❌
 
 ## Available registration methods
@@ -31,9 +31,3 @@ void register(String modId, ModConfig.Type type, IConfigSpec<?> spec, String fil
 ```
 
 Implementations on NeoForge / Forge additional include methods without the need for a mod id. The internally used mod id will be retrieved using `ModLoadingContext.get().getActiveNamespace()`.
-```java
-void register(ModConfig.Type type, IConfigSpec<?> spec)
-```
-```java
-void register(ModConfig.Type type, IConfigSpec<?> spec, String fileName)
-```
